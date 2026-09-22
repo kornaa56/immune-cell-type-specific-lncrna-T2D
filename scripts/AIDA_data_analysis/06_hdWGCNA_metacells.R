@@ -97,7 +97,7 @@ pbmc_s_B <- MetacellsByGroups(
 pbmc_s_B <- NormalizeMetacells(pbmc_s_B)
 saveRDS(pbmc_s_B, "AIDA_AnnData_v2/AIDA_seurat_obj_B_cells_an1_metacells_sub.rds")
 
-## 4. CONSTRUCT METACELLS FOR MONOCYTES
+# 4. CONSTRUCT METACELLS FOR MONOCYTES
 pbmc_s_M <- subset(x = pbmc_s, subset = !(donor_id %in% exclide_donors_vec) & (Annotation_Level3 %in% c("CD14+_Monocyte","CD16+_Monocyte")))
 
 pbmc_s_M <- add_harmony_red(pbmc_s_M, var = "donor_id", cell_type_col = "Annotation_Level3", 
@@ -128,7 +128,7 @@ pbmc_s_M <- MetacellsByGroups(
 pbmc_s_M <- NormalizeMetacells(pbmc_s_M)
 saveRDS(pbmc_s_M, "AIDA_AnnData_v2/AIDA_seurat_obj_Mono_cells_an1_metacells_sub.rds")
 
-## 4. CONSTRUCT METACELLS FOR CONVENTIONAL DENDRITIC CELLS
+# 5. CONSTRUCT METACELLS FOR CONVENTIONAL DENDRITIC CELLS
 pbmc_s_cDC <- subset(x = pbmc_s, subset = !(donor_id %in% exclide_donors_vec) & (Annotation_Level3 %in% c("cDC1","cDC2")))
 pbmc_s_cDC <- add_harmony_red(pbmc_s_cDC, var = "donor_id", cell_type_col = "Annotation_Level3", 
                    cell_type = "cDC")
@@ -158,7 +158,7 @@ pbmc_s_cDC <- MetacellsByGroups(
 pbmc_s_cDC <- NormalizeMetacells(pbmc_s_cDC)
 saveRDS(pbmc_s_cDC, "AIDA_AnnData_v2/AIDA_seurat_obj_cDC_cells_an1_metacells_sub.rds")
 
-## 4. CONSTRUCT METACELLS FOR PLASMACYTOID DENDRITIC CELLS
+# 6. CONSTRUCT METACELLS FOR PLASMACYTOID DENDRITIC CELLS
 pbmc_s_pDC <- subset(x = pbmc_s, subset = !(donor_id %in% exclide_donors_vec) & (Annotation_Level3 %in% c("DC_SIGLEC6hi","pDC")))
 
 pbmc_s_pDC <- add_harmony_red(pbmc_s_pDC, var = "donor_id", cell_type_col = "Annotation_Level3", 
@@ -190,7 +190,7 @@ pbmc_s_pDC <- MetacellsByGroups(
 pbmc_s_pDC <- NormalizeMetacells(pbmc_s_pDC)
 saveRDS(pbmc_s_pDC, "AIDA_AnnData_v2/AIDA_seurat_obj_pDC_cells_an1_metacells_sub.rds")
 
-## 4. CONSTRUCT METACELLS FOR PLASMA CELLS
+# 7. CONSTRUCT METACELLS FOR PLASMA CELLS
 pbmc_s_plasma <- subset(x = pbmc_s, subset = !(donor_id %in% exclide_donors_vec) & (Annotation_Level1 %in% c("Plasma_Cell")))
 
 pbmc_s_plasma <- add_harmony_red(pbmc_s_plasma, var = "donor_id", cell_type_col = "Annotation_Level3", 
@@ -222,7 +222,7 @@ pbmc_s_plasma <- MetacellsByGroups(
 pbmc_s_plasma <- NormalizeMetacells(pbmc_s_plasma)
 saveRDS(pbmc_s_plasma, "AIDA_AnnData_v2/AIDA_seurat_obj_plasma_cells_an1_metacells_sub.rds")
 
-## 5. CONSTRUCT METACELLS FOR NK CELLS
+# 8. CONSTRUCT METACELLS FOR NK CELLS
 pbmc_s_NK <- subset(x = pbmc_s, subset = !(donor_id %in% exclide_donors_vec) & (Annotation_Level3 %in% c("CD16+_NK", "CD56+_NK")))
 pbmc_s_NK <- add_harmony_red(pbmc_s_NK, var = "donor_id", cell_type_col = "Annotation_Level3", 
                    cell_type = "NK")
