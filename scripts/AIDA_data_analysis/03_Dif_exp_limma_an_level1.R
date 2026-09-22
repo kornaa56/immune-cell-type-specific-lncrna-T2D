@@ -9,7 +9,6 @@ library(edgeR)
 library(tidyverse)
 
 # CREATE FOLDERS
-# CREATE FOLDERS 
 if (!dir.exists("images")){
     dir.create("images")
 }

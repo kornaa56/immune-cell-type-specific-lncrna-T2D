@@ -91,7 +91,7 @@ prep_dge_limma <- function(y, gene_metadata_df, folder_pictures, name_voom_plot,
 
 
 
-#' Differential gene analysis for lncRNA genes and other genes
+#' Differential gene expression analysis for lncRNA genes and other genes
 #'
 #' Fits a linear model with limma::lmFit() function on a voom-transformed
 #' pseudobulk object, builds a "one vs rest" contrast matrix per cluster,
