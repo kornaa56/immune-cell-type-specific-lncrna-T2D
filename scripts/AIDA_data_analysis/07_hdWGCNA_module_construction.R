@@ -462,7 +462,7 @@ DefaultAssay(pbmc_s_nk) <- "WGCNA_data"
 cell_types <- c("CD16+_NK", "CD56+_NK")
 
 pbmc_s_nk <- ModuleConnectivity(
-  pbmc_s_nk
+  pbmc_s_nk,
   group.by = 'Annotation_Level3', 
   group_name =  cell_types,
   harmonized = TRUE)

@@ -54,7 +54,7 @@ prep_res_B <- prep_dge_limma(y_B, gene_metadata, folder_pictures = "images/DE_re
 dge_lists_B <- dge_analysis(prep_res_B, gene_metadata, not_only_lncRNA = TRUE, logFC_tresh = 0.5)
 
 
-saveRDS(dge_lists_B[["lncRNA"]], file = "edgeR/y_B_limma_res_list3_5.rds")
+saveRDS(dge_lists_B[["lncRNA"]], file = "edgeR/y_B_limma_res_list.rds")
 saveRDS(dge_lists_B[["others"]], file = "edgeR/y_B_limma_res_list_other_genes.rds")
 
 
