@@ -37,7 +37,7 @@ pbmc_s_M@misc$wgcna$wgcna_modules <- change_kME_table(pbmc_s_M, gene_metadata)
 
 # Build a  module table for marker lncRNAs
 
-mark_lncRNA_M_cells <- readRDS("edgeR/deg_list_up_limma_05cell_M_an3_marks.rds")[c("CD14+_Monocyte", "CD16+_Monocyte")]
+mark_lncRNA_M_cells <- readRDS("edgeR/deg_list_up_limma_05cell_Myeloid_an3_marks.rds")[c("CD14+_Monocyte", "CD16+_Monocyte")]
 module_lncRNA_all_df <- module_lncRNA_tab(pbmc_s_M, mark_lncRNA_M_cells, "monocytes")
 
 #  Keep lncRNAs with kME > 0.4 to filter out weak module associations
@@ -46,10 +46,10 @@ filt_lncRNA_vec <- GetHubGenes(pbmc_s_M, n_hubs = Inf) %>%
                     pull(gene_name)
 module_lncRNA_filt_df <- module_lncRNA_all_df %>% filter(gene_name %in% filt_lncRNA_vec)
 
-# # Dot plot of module eigengenes (MEs) per cell type
-# ME_dotplot(pbmc_s_M, modules_lncRNA_vec = module_lncRNA_all_df$module,
-#            plot_title = "Экспрессия модулей (Module Eigengene) в моноцитах",
-#            dir_path = "images/hdWGCNA/Myeloid_cells", cell_type = "Monocytes")
+# Dot plot of module eigengenes (MEs) per cell type
+ME_dotplot(pbmc_s_M, modules_lncRNA_vec = module_lncRNA_all_df$module,
+           plot_title = "Module eigengenes (MEs) in Monocytes",
+           dir_path = "images/hdWGCNA", cell_type = "Monocytes")
 
 # GO over-representation analysis for lncRNAs modules, using only genes with kME >= 0.3
 module_vec <- module_lncRNA_filt_df %>% 
@@ -99,9 +99,99 @@ enrich_go_gene(cor_res_list_cd16[["pos"]], universe_genes, dir = "WGCNA_results"
                  cor_type = "pos", treshold = 0.5)
 
 
-# 3. ANALYSIS OF hdWGCNA RESULTS FOR pDC
+# 3. ANALYSIS OF hdWGCNA RESULTS FOR PLASMACYTOID DENDRITIC CELLS
 
-# 4. ANALYSIS OF hdWGCNA RESULTS FOR cDC
+# 3.1  Load and modify seurat object
+pbmc_s_pdc <- readRDS("WGCNA_results/Seurat_obj/AIDA_seurat_obj_pDC_modules.rds")
+DefaultAssay(pbmc_s_pdc) <- "RNA"
+
+pbmc_s_pdc <- ResetModuleNames(
+  pbmc_s_pdc,
+  new_name = "D"
+)
+
+# Add gene symbols to wgcna_modules data frame
+pbmc_s_pdc@misc$wgcna$wgcna_modules <- change_kME_table(pbmc_s_pdc, gene_metadata)
+
+# 3.2  Marker lncRNAs modules analysis
+
+# Build a  module table for marker lncRNAs
+mark_lncRNA_pdc_cells <- readRDS("edgeR/deg_list_up_limma_05cell_DC_an3_marks.rds")
+module_lncRNA_all_df <- module_lncRNA_tab(pbmc_s_pdc, mark_lncRNA_pdc_cells, "pDC")
+
+#  Keep lncRNAs with kME > 0.4 to filter out weak module associations
+filt_lncRNA_vec <- GetHubGenes(pbmc_s_pdc, n_hubs = Inf) %>%
+                    filter(kME > 0.4 & gene_name %in% module_lncRNA_all_df$gene_name) %>%
+                    pull(gene_name)
+
+module_lncRNA_filt_df <- module_lncRNA_all_df %>% filter(gene_name %in% filt_lncRNA_vec)
+# 2 lncRNAs (LINC02812, LINC00996) have kME > 0.4
+
+# Dot plot of module eigengenes (MEs) per cell type
+ME_dotplot(pbmc_s_pdc, modules_lncRNA_vec = module_lncRNA_all_df$module,
+           plot_title = "Module eigengenes (MEs) in pDC",
+           dir_path = "images/hdWGCNA", cell_type = "pDC")
+
+# GO over-representation analysis for lncRNAs modules, using only genes with kME >= 0.3
+module_vec <- module_lncRNA_filt_df %>% 
+             pull(module) %>% 
+             unique()
+universe_genes_es <- pbmc_s_pdc@misc$wgcna$wgcna_genes
+universe_genes_vec <- gene_metadata[universe_genes_es, "feature_name"]
+res <- term_modules_go(pbmc_s_pdc, module_vec, dir = "WGCNA_results",
+                        cell_type = "pDC",
+                        universe_genes = universe_genes_vec,
+                        flag_hub = TRUE, tresh_hub_genes = 0.3, width_plot = 8, 
+                       high_plot = 7.5)
+
+# 3.3 GO enrichment of genes correlated with lncRNAs in their marker cell types
+
+# 3.3.1 pDC
+
+# Get marker lncRNAs for pDC
+mark_lncRNA_df_pDC <- module_lncRNA_filt_df[grepl('pDC', module_lncRNA_filt_df$cell_type, fixed = TRUE), ]
+
+# Find genes correlated with each lncRNA in pDC
+cor_res_list_pDC <- find_cor_genes_inside_type(pbmc_s_pdc, 
+                                                     lncRNA_vec = rownames(mark_lncRNA_df_pDC), 
+                                                     cell_type =  "pDC",
+                                                    gene_metadata, dir = "WGCNA_results")
+
+# GO enrichment of correlated genes
+universe_genes_es <- pbmc_s_pdc@misc$wgcna$wgcna_genes
+universe_genes <- gene_metadata[universe_genes_es, "feature_name"]
+enrich_go_gene(cor_res_list_pDC[["pos"]], universe_genes, dir = "WGCNA_results", 
+                cell_type = "pDC", plot_cell_type = "Plasmacytoid Dendritic Cells",
+                 cor_type = "pos", treshold = 0.5)
+
+
+# 4. ANALYSIS OF hdWGCNA RESULTS FOR CONVENTIONAL DENDRITIC CELLS
+
+# 4.1  Load and modify seurat object
+pbmc_s_cdc <- readRDS("WGCNA_results/Seurat_obj/AIDA_seurat_obj_cDC_modules.rds")
+
+DefaultAssay(pbmc_s_cdc) <- "RNA"
+pbmc_s_cdc <- ResetModuleNames(
+  pbmc_s_cdc,
+  new_name = "C"
+)
+
+# Add gene symbols to wgcna_modules data frame
+pbmc_s_cdc@misc$wgcna$wgcna_modules <- change_kME_table(pbmc_s_cdc, gene_metadata)
+
+# 4.2  Marker lncRNAs modules analysis
+
+# Build a  module table for marker lncRNAs
+mark_lncRNA_cdc_cells <- readRDS("edgeR/deg_list_up_limma_05cell_Myeloid_an3_marks.rds")[c("cDC1", "cDC2")]
+module_lncRNA_all_df <- module_lncRNA_tab(pbmc_s_cdc, mark_lncRNA_cdc_cells, "cDC")
+
+#  Keep lncRNAs with kME > 0.4 to filter out weak module associations
+filt_lncRNA_vec <- GetHubGenes(pbmc_s_cdc, n_hubs = Inf) %>%
+                    filter(kME > 0.4 & gene_name %in% module_lncRNA_all_df$gene_name) %>%
+                    pull(gene_name)
+
+# All marker lncRNAs of cDC have kME < 0.4, 
+# so hdWGCNA-based annotation is unreliable for them
 
 # 5. ANALYSIS OF hdWGCNA RESULTS FOR B cells
 
@@ -147,7 +237,7 @@ pbmc_s_T <- ResetModuleNames(
 pbmc_s_T@misc$wgcna$wgcna_modules <- change_kME_table(pbmc_s_T, gene_metadata)
 
 # Build a  module table for marker lncRNAs
-mark_lncRNA_T_cells <- readRDS("edgeR/deg_list_up_limma_05cell_T_an3_marks.rds")
+mark_lncRNA_T_cells <- readRDS( "edgeR/deg_list_up_limma_05cell_T_an3_marks.rds")
 module_lncRNA_all_df <- module_lncRNA_tab(pbmc_s_T, mark_lncRNA_T_cells, "T_cells")
 
 #  Keep lncRNAs with kME > 0.4 to filter out weak module associations
@@ -212,7 +302,7 @@ pbmc_s_plasma <- ResetModuleNames(
 pbmc_s_plasma@misc$wgcna$wgcna_modules <- change_kME_table(pbmc_s_plasma, gene_metadata)
 
 # Build a  module table for marker lncRNAs
-mark_lncRNA_plasma_cells <- readRDS("edgeR/deg_list_up_limma_05cell_Plasma_cells_an3_marks.rds")
+mark_lncRNA_plasma_cells <- readRDS("edgeR/deg_list_up_limma_05cell_Plasma_cell_an3_marks.rds")
 module_lncRNA_all_df <- module_lncRNA_tab(pbmc_s_plasma, mark_lncRNA_plasma_cells, "Plasma_cells")
 
 #  Keep lncRNAs with kME > 0.4 to filter out weak module associations
