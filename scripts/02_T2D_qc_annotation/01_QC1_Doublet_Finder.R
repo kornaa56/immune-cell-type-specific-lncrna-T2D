@@ -1,7 +1,9 @@
 # Adapted from AIDA Phase 1 (Prabhakar lab)
 # https://github.com/prabhakarlab/AIDA_Phase1
-# License: not specified (see repo); academic research only.
-# Publication: He et al. (2024), bioRxiv 2024.06.30.601119.
+# License: not specified (see repo); used for academic research only.
+# Publication: Kock et al. (2025). Asian diversity in human immune cells.
+#              Cell, 188(8), 2288-2306.e24.
+#              https://doi.org/10.1016/j.cell.2025.02.017
 # Modifications: rewritten for T2D dataset.
 
 # QC pipeline for T2D PBMC data (per batch):
@@ -244,6 +246,9 @@ pK <- bcmvn %>%
 pK_par <- as.numeric(as.character(pK[[1]]))
 
 # Homotypic Doublet Proportion Estimate
+
+# Expected doublet rate taken from
+# "CG000331_ChromiumNextGEMSingleCell5-v2_UserGuide_RevF.pdf"
 doublet_rate <- 0.095
 annotations <- PBMC_s$RCA.annotation
 homotypic.prop <- modelHomotypic(annotations)

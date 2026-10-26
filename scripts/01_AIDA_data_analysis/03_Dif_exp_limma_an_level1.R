@@ -49,7 +49,7 @@ prep_res <- prep_dge_limma(y, gene_metadata, folder_pictures="images/DE_res_an1"
                          min_count_other_genes=10, min_count_lncRNA=8,min_total_count_other_genes=1000, 
                          min_total_count_lncRNA=1000, min_prop=0.7)
 
-#Differential gene analysis for lncRNA genes and other genes
+# Differential gene analysis for lncRNA genes and other genes
 dge_lists <- dge_analysis(prep_res, gene_metadata, not_only_lncRNA = FALSE, logFC_tresh = 0.5)
 
 saveRDS(dge_lists[["lncRNA"]], file = "edgeR/y_an1_limma_res_list_2.rds")

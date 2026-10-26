@@ -228,8 +228,7 @@ term_modules_go <- function(seu_ob, module_vec, dir, cell_type, universe_genes,
             legend.title = element_text(size = 14, face = "bold", margin = margin(b = 7)),
             legend.key.size = unit(0.8, "cm"),
             legend.key.height = unit(1, "cm"),      
-            legend.key.width = unit(0.6, "cm"),
-            plot.title = element_text(size = 16, face = "bold", hjust = 0.5)) +
+            legend.key.width = unit(0.6, "cm")) +
          scale_fill_gradientn(colours=c('#FD7446', '#F5C4C4', '#709AE1'))
     
     ggsave(paste0(plot_path, "/",cell_type, "_enrich_GO_plot_", module_i, "_", tresh_hub_genes, "_", ont_type, ".png"), b, dpi = 300, bg = "white",
@@ -384,7 +383,6 @@ enrich_go_gene <- function(cor_df_list, universe_genes, dir, cell_type, plot_cel
             text = element_text(size = 6), 
             axis.text.x = element_text(size = 14),
             axis.text.y = element_text(size = 12),
-            plot.title = element_text(size = 16, face="bold", hjust = 0.5),
             axis.title = element_text(size = 6),
             axis.title.x = element_text(size = 14),
             legend.text = element_text(size = 14),
