@@ -18,3 +18,4 @@ metadata <- read.csv("T2D_dataset/KR_subset_AIDA_freeze_v2.cell_metadata", sep =
 merged.object <- CreateSeuratObject(counts = mat, meta.data = metadata)
 
 saveRDS(merged.object, "T2D_dataset/KR_subset_seu_ob.rds")
+
