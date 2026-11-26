@@ -1,1 +1,25 @@
-# immune-cell-type-specific-lncrna-T2D
+# Marker long non-coding RNAs in the immune system in type 2 diabetes (Master's thesis)
+
+## Introduction
+
+Analysis pipeline for identifying cell-type-specific marker lncRNAs in immune cells, generating functional hypotheses for them, and assessing their expression changes in immune cells in type 2 diabetes (T2D).
+
+## Overview
+
+T2D is accompanied by chronic low-grade inflammation. It's known that lncRNAs play a huge role in immune cells functions, some of them changes their expression in T2D. But most studies of lncRNA expression in T2D use total PBMC/leukocyte RNA, which cannot resolve whether a change is cell-type-specific or reflects a shift in cell composition. This project uses single-cell RNA-seq (scRNA-seq) to:
+
+1. **Identify marker lncRNAs** with elevated expression in one or several immune cell types of healthy donors.
+2. **Generate functional hypotheses** for these lncRNAs via high-dimensional weighted gene co-expression network analysis (hdWGCNA), linking lncRNA modules to mRNA modules and cell functions. 
+3. **Assess their importance for T2D prediction** using an interpretable Random Forest model on pseudobulk samples (donor × cell type).
+4. **Test differential expression** of marker lncRNAs between T2D patients and healthy donors, per cell type, to separate systemic from cell-type-specific changes.
+
+## Pipeline
+
+| Step | Scripts | Description |
+|------|---------|-------------|
+| **Data converion** | `scripts/01_AIDA_data_analysis/01–02` | convert healthy donor's scRNA-seq (AIDA dataset) to Seurat |
+| **QC & annotation** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, RCA-based QC, platelet QC, integration, SingleR annotation, subclustering, final annotation |
+| **QC & annotation** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, RCA-based QC, platelet QC, integration, SingleR annotation, subclustering, final annotation |
+| **hdWGCNA** | `scripts/01_AIDA_data_analysis/06–08`, `functions/hdWGCNA_*.R` | Metacell construction, module construction, module eigengene / kME analysis, functional annotation |
+| **Pseudobulk + RF** | `scripts/03_T2D_data_analysis/01–03`, `functions/Dif_exp_*.R` | Merge T2D and control donors, donor-level train/test split, Boruta feature selection, RF tuning and evaluation, Gini / permutation / SHAP importance |
+| **Differential expression** | `scripts/03_T2D_data_analysis/04_DESeq_T2D.R` | Per-cell-type DESeq2 analysis (T2D vs normal), DEG calling and visualization |
