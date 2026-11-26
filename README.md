@@ -17,9 +17,10 @@ T2D is accompanied by chronic low-grade inflammation. It's known that lncRNAs pl
 
 | Step | Scripts | Description |
 |------|---------|-------------|
-| **Data converion** | `scripts/01_AIDA_data_analysis/01–02` | convert healthy donor's scRNA-seq (AIDA dataset) to Seurat |
-| **QC & annotation** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, RCA-based QC, platelet QC, integration, SingleR annotation, subclustering, final annotation |
-| **QC & annotation** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, RCA-based QC, platelet QC, integration, SingleR annotation, subclustering, final annotation |
-| **hdWGCNA** | `scripts/01_AIDA_data_analysis/06–08`, `functions/hdWGCNA_*.R` | Metacell construction, module construction, module eigengene / kME analysis, functional annotation |
-| **Pseudobulk + RF** | `scripts/03_T2D_data_analysis/01–03`, `functions/Dif_exp_*.R` | Merge T2D and control donors, donor-level train/test split, Boruta feature selection, RF tuning and evaluation, Gini / permutation / SHAP importance |
-| **Differential expression** | `scripts/03_T2D_data_analysis/04_DESeq_T2D.R` | Per-cell-type DESeq2 analysis (T2D vs normal), DEG calling and visualization |
+| **Data converion (healthy donors)** | `scripts/01_AIDA_data_analysis/01–02` | Convert healthy donor's scRNA-seq (AIDA dataset) to Seurat |
+| **Identification marker lncRNAs using differential expression analysis (healthy donors)** | `scripts/02_T2D_qc_annotation/03–05` | Limma DE at annotation levels 1 and 3, DE result summaries |
+| **Marker lncRNAs functional annotation (healthy donors)** | `scripts/01_AIDA_data_analysis/06–08` | Metacell construction, hdWGCNA module construction, module functional annotation using ORA with GO:BP terms |
+| **QC & annotation scRNA-seq data (T2D donors)** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, QC within each cell type, platelet QC, integration, SingleR annotation, subclustering, final annotation |
+| **Pseudobulk + RF (T2D + healthy donors)**  | `scripts/03_T2D_data_analysis/01–03` | Merge T2D and control donors, donor-level train/test split, Boruta feature selection, RF tuning and evaluation, Gini / permutation / SHAP importance |
+| **Differential expression** | `scripts/03_T2D_data_analysis/04_DESeq_T2D.R` | Per-cell-type DESeq2 analysis (T2D vs normal), DEG visualization |
+
