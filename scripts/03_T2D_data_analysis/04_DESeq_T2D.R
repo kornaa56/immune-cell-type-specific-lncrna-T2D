@@ -87,7 +87,7 @@ rownames(pseudo_seu_sub) <- gene_metadata[rownames(pseudo_seu_sub ), "feature_na
 pseudo_counts <- as.matrix(GetAssayData(pseudo_seu_sub, assay = "RNA", layer = "counts"))
 
 # Get cell-type-specific lncRNA vector
-mark_lnc_df <- read.csv("AIDA_lncRNA/edgeR/summary_table_deg_lncrna_all_types.csv", row.names = 1)
+mark_lnc_df <- read.csv("edgeR/summary_table_deg_lncrna_all_types.csv", row.names = 1)
 mark_lnc_filt <- unique(gene_metadata[mark_lnc_df$ens_id, "feature_name"])
 
 # Convert it to a more convenient form for visualisation
