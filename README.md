@@ -31,7 +31,20 @@ had elevated expression in one or a few cell types compared with other cell type
 and was detected in at least 50% of cells of that type and in at least 70% of donors 
 with that cell type.
 ![Common dotplot for all marker lncRNAs](images/common_dotplot_an3_all_mark_lncrna.png)
-**2. Functional hypotheses.** hdWGCNA modules built on metacells linked marker lncRNAs to mRNA modules; module–trait and kME analysis provided functional hypotheses for the marker lncRNAs in immune cells.
+**2. Functional hypotheses of marker lncRNAs.** hdWGCNA modules built on metacells linked marker lncRNAs to mRNA modules in their specific cell types; for lncRNAs with reliable eigengene-based connectivity (kME > 0.4) to their modules, GO enrichment (ORA) of module genes was performed. Additionally, as an independent check, Spearman correlation was computed between each marker lncRNA and all other genes within metacells of the cell types where the lncRNA is a marker; GO enrichment (ORA) was then run on genes with rho > 0.5 (Bonferroni-adjusted p < 0.05).
+
+|lncRNA|Eleveted expression in|Module GO (GO:BP)|Correlated genes (GO:BP)|
+|-|-|-|-|
+|PELATON|CD16+ Monocyte|leukocyte migration, actin filament-based process, adaptive immune response| actin filament-based process, actin cytoskeleton organization, cell-cell adhesion|
+|LINC02432|CD16+ Monocyte|leukocyte migration, actin filament-based process, adaptive immune response|tumor necrosis factor superfamily cytokine production, myeloid leukocyte activation, leukocyte-mediated immunity|
+|ENSG764*|CD14+ Monocyte|defense response to bacterium, inflammatory response, antimicrobial humoral response|n.s.|
+|MIR23AHG|CD14+ Monocyte|inflammatory response, response to lipid, regulation of cell migration| response to lipid, inflammatory response, response to molecule of bacterial origin|
+|LINC02812|pDC|protein targeting ER, response to endoplasmatic reticulum stress, cytokine production|n.s.|
+|LINC00996|pDC|protein targeting ER, response to endoplasmatic reticulum stress, cytokine production|n.s.|
+|GAS5|CD4+ T naive, CD8+ T naive|cytoplasmic translation, ribosome biogenesis, ribosome assembly| cytoplasmic translation|
+|SNHG29|CD4+ T naive, CD8+ T naive|cytoplasmic translation, ribosome biogenesis, ribosome assembly| cytoplasmic translation, ribosome biogenesis, rRNA processing|
+|PRKCQ-AS1|CD4+ T cm, CD4+ T naive, CD8+ T naive|cytoplasmic translation, ribosome biogenesis, ribosome assembly|cytoplasmic translation|
+|DANCR|Plasma cells|cytoplasmic translation,oxidative phosphorylation, proton motive force-driven ATP synthesis|cytoplasmic translation| cytoplasmic translation, oxidative phosphorylation, proton-transmembrane transport|
 
 **3. Importance for T2D prediction.** Boruta selected 18 informative marker lncRNAs from the initial feature set; notably, no cell-type one-hot feature was selected. Random Forest (tuned via GroupKFold by batch) reached test AUC ≈ 0.955. LINC01220 was consistently the top feature by Gini importance, permutation importance, and SHAP; LINC01138 was the second most important by SHAP and was notably relevant in naive CD4+/CD8+ T cells and central memory CD4+ T cells. Low expression of both lncRNAs shifted predictions toward T2D; high expression toward healthy donors.
 
