@@ -58,10 +58,10 @@ with that cell type.
 
  LINC01138 was the second most important by SHAP and was notably relevant in naive CD4+/CD8+ T cells (Fig 4-5).
 
-![SHAP combined plot](images\shap_combined.png)
+![SHAP combined plot](images/shap_combined.png)
 *Fig. 4. Top 10 most important features ranked by mean absolute SHAP value.*
 
-![SHAP across cell types](images\shap_importance_across_cell_type.png)
+![SHAP across cell types](images/shap_importance_across_cell_type.png)
 *Fig. 5. SHAP values of 10 most important features across cell types.*
 
  Low expression of both lncRNAs shifted predictions toward T2D; high expression toward healthy donors.
