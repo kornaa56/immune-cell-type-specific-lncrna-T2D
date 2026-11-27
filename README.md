@@ -2,13 +2,13 @@
 
 ## Introduction
 
-Analysis pipeline for identifying cell-type-specific marker lncRNAs in immune cells, generating functional hypotheses for them, and assessing their expression changes in immune cells in type 2 diabetes (T2D).
+This repository contains an nalysis pipeline for identifying cell-type-specific marker lncRNAs in immune cells, generating functional hypotheses for them, and assessing their expression changes in immune cells in type 2 diabetes (T2D).
 
 ## Overview
 
-T2D is accompanied by chronic low-grade inflammation. It's known that lncRNAs play a huge role in immune cells functions, some of them changes their expression in T2D. But most studies of lncRNA expression in T2D use total PBMC/leukocyte RNA, which cannot resolve whether a change is cell-type-specific or reflects a shift in cell composition. This project uses single-cell RNA-seq (scRNA-seq) to:
+T2D is accompanied by chronic low-grade inflammation. It is known that lncRNAs play a huge role in immune cell functions, some of them change their expression in T2D. However, most studies of lncRNA expression in T2D use total PBMC/leukocyte RNA, which cannot resolve whether a change is cell-type-specific or reflects a shift in cell composition. This project uses single-cell RNA-seq (scRNA-seq) to:
 
-1. **Identify marker lncRNAs** with elevated expression in one or several immune cell types of healthy donors.
+1. **Identify marker lncRNAs** with elevated expression in one or several immune cell types of healthy donors using differential expression analysis.
 2. **Generate functional hypotheses** for these lncRNAs via high-dimensional weighted gene co-expression network analysis (hdWGCNA), linking lncRNA modules to mRNA modules and cell functions. 
 3. **Assess their importance for T2D prediction** using an interpretable Random Forest model on pseudobulk samples (donor × cell type).
 4. **Test differential expression** of marker lncRNAs between T2D patients and healthy donors, per cell type, to separate systemic from cell-type-specific changes.
@@ -17,10 +17,31 @@ T2D is accompanied by chronic low-grade inflammation. It's known that lncRNAs pl
 
 | Step | Scripts | Description |
 |------|---------|-------------|
-| **Data converion (healthy donors)** | `scripts/01_AIDA_data_analysis/01–02` | Convert healthy donor's scRNA-seq (AIDA dataset) to Seurat |
-| **Identification marker lncRNAs using differential expression analysis (healthy donors)** | `scripts/02_T2D_qc_annotation/03–05` | Limma DE at annotation levels 1 and 3, DE result summaries |
-| **Marker lncRNAs functional annotation (healthy donors)** | `scripts/01_AIDA_data_analysis/06–08` | Metacell construction, hdWGCNA module construction, module functional annotation using ORA with GO:BP terms |
-| **QC & annotation scRNA-seq data (T2D donors)** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, QC within each cell type, platelet QC, integration, SingleR annotation, subclustering, final annotation |
+| **Data convertion (healthy donors)** | `scripts/01_AIDA_data_analysis/01–02` | Convert healthy donor scRNA-seq (AIDA dataset) to Seurat |
+| **Identification of marker lncRNAs using differential expression analysis (healthy donors)** | `scripts/01_AIDA_data_analysis/03–05` | Limma DE at annotation levels 1 and 3, DE result summaries |
+| **Functional annotation of marker lncRNAs (healthy donors)** | `scripts/01_AIDA_data_analysis/06–08` | Metacell construction, hdWGCNA module construction, module functional annotation using over-representation analysis (ORA) with GO:BP terms |
+| **QC & annotation of scRNA-seq data (T2D donors)** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, QC within each cell type, platelet QC, integration, SingleR annotation, subclustering, final annotation |
 | **Pseudobulk + RF (T2D + healthy donors)**  | `scripts/03_T2D_data_analysis/01–03` | Merge T2D and control donors, donor-level train/test split, Boruta feature selection, RF tuning and evaluation, Gini / permutation / SHAP importance |
 | **Differential expression** | `scripts/03_T2D_data_analysis/04_DESeq_T2D.R` | Per-cell-type DESeq2 analysis (T2D vs normal), DEG visualization |
 
+## Results (summary)
+
+**1. Marker lncRNAs.** In total, 53 cell-type-specific marker lncRNAs were identified for 20 immune cell types in healthy donors (AIDA dataset). A lncRNA was considered a marker if it 
+had elevated expression in one or a few cell types compared with other cell types, 
+and was detected in at least 50% of cells of that type and in at least 70% of donors 
+with that cell type.
+![Common dotplot for all marker lncRNAs](images\common_dotplot_an3_all_mark_lncrna.png)
+**2. Functional hypotheses.** hdWGCNA modules built on metacells linked marker lncRNAs to mRNA modules; module–trait and kME analysis provided functional hypotheses for the marker lncRNAs in immune cells.
+
+**3. Importance for T2D prediction.** Boruta selected 18 informative marker lncRNAs from the initial feature set; notably, no cell-type one-hot feature was selected. Random Forest (tuned via GroupKFold by batch) reached test AUC ≈ 0.955. LINC01220 was consistently the top feature by Gini importance, permutation importance, and SHAP; LINC01138 was the second most important by SHAP and was notably relevant in naive CD4+/CD8+ T cells and central memory CD4+ T cells. Low expression of both lncRNAs shifted predictions toward T2D; high expression toward healthy donors.
+
+**4. Differential expression.** Per-cell-type DESeq2 revealed both systemic and cell-type-specific changes in marker lncRNA expression in T2D, indicating that some changes occur in the cell type where the lncRNA is normally expressed, while others affect a broader set of populations.
+
+
+Environment
+R ≥ 4.3 — Seurat, limma, DESeq2, hdWGCNA, DoubletFinder, SingleR, RCA
+
+Python ≥ 3.9 — scanpy, anndata, scikit-learn, boruta, shap (0.47.2), numpy, pandas, matplotlib, seaborn
+
+Reproducing the analysis
+Run scripts in numerical order within each folder:
