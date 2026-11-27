@@ -300,7 +300,7 @@ ax.set_ylabel('Features', fontsize= 18)
 ax.tick_params(axis='both', labelsize=16)
 max_importance = importances.max()
 ax.set_xticks(np.arange(0, max_importance + 0.065, 0.05))
-ax.bar_label(bars.containers[0], fmt='%.2f', padding=0.5, fontsize=12.5)
+ax.bar_label(bars.containers[0], fmt='%.2f', padding=0.5, fontsize=15)
 fig.savefig('T2D_dataset/RF/gini_importances.png', dpi=300, bbox_inches='tight', facecolor='white')
 plt.close(fig)
 

@@ -10,7 +10,7 @@ T2D is accompanied by chronic low-grade inflammation. It is known that lncRNAs p
 
 1. **Identify marker lncRNAs** with elevated expression in one or several immune cell types of healthy donors using differential expression analysis.
 2. **Generate functional hypotheses** for these lncRNAs via high-dimensional weighted gene co-expression network analysis (hdWGCNA), linking lncRNA modules to mRNA modules and cell functions. 
-3. **Assess their importance for T2D prediction** using an interpretable Random Forest model on pseudobulk samples (donor × cell type).
+3. **Assess their importance for T2D prediction** using an interpretable Random Forest model (RF) on pseudobulk samples (donor × cell type).
 4. **Test differential expression** of marker lncRNAs between T2D patients and healthy donors, per cell type, to separate systemic from cell-type-specific changes.
 
 ## Pipeline
@@ -26,11 +26,13 @@ T2D is accompanied by chronic low-grade inflammation. It is known that lncRNAs p
 
 ## Results (summary)
 
-**1. Marker lncRNAs.** In total, 53 cell-type-specific marker lncRNAs were identified for 20 immune cell types in healthy donors (AIDA dataset). A lncRNA was considered a marker if it 
+**1. Marker lncRNAs.** In total, 53 cell-type-specific marker lncRNAs were identified for 20 immune cell types in healthy donors (AIDA dataset) (Fig. 1). A lncRNA was considered a marker if it 
 had elevated expression in one or a few cell types compared with other cell types, 
 and was detected in at least 50% of cells of that type and in at least 70% of donors 
 with that cell type.
 ![Common dotplot for all marker lncRNAs](images/common_dotplot_an3_all_mark_lncrna.png)
+*Fig. 1. Expression marker lncRNAs across cell types.*
+
 **2. Functional hypotheses of marker lncRNAs.** hdWGCNA modules built on metacells linked marker lncRNAs to mRNA modules in their specific cell types; for lncRNAs with reliable eigengene-based connectivity (kME > 0.4) to their modules, GO enrichment (ORA) of module genes was performed. Additionally, as an independent check, Spearman correlation was computed between each marker lncRNA and all other genes within metacells of the cell types where the lncRNA is a marker; GO enrichment (ORA) was then run on genes with rho > 0.5 (Bonferroni-adjusted p < 0.05).
 
 |lncRNA|Eleveted expression in|Module GO (GO:BP)|Correlated genes (GO:BP)|
@@ -46,7 +48,23 @@ with that cell type.
 |PRKCQ-AS1|CD4+ T cm, CD4+ T naive, CD8+ T naive|cytoplasmic translation, ribosome biogenesis, ribosome assembly|cytoplasmic translation|
 |DANCR|Plasma cells|cytoplasmic translation,oxidative phosphorylation, proton motive force-driven ATP synthesis|cytoplasmic translation| cytoplasmic translation, oxidative phosphorylation, proton-transmembrane transport|
 
-**3. Importance for T2D prediction.** Boruta selected 18 informative marker lncRNAs from the initial feature set; notably, no cell-type one-hot feature was selected. Random Forest (tuned via GroupKFold by batch) reached test AUC ≈ 0.955. LINC01220 was consistently the top feature by Gini importance, permutation importance, and SHAP; LINC01138 was the second most important by SHAP and was notably relevant in naive CD4+/CD8+ T cells and central memory CD4+ T cells. Low expression of both lncRNAs shifted predictions toward T2D; high expression toward healthy donors.
+**3. Importance marker lncRNAs for T2D prediction.** Boruta using RF model selected 18 informative marker lncRNAs from the initial feature set. Random Forest (tuned via GroupKFold by batch) reached test AUC ≈ 0.957. LINC01220 was consistently the top feature by Gini importance, permutation importance, and SHAP (Fig 2-5).
+
+![Gini imoprtance plot](images/gini_importances.png)
+*Fig. 2. Gini imoprtance for RF model features.*
+
+![Permutation imoprtance plot](images/perm_importances.png)
+*Fig. 3. Permutation imoprtance for RF model features.*
+
+ LINC01138 was the second most important by SHAP and was notably relevant in naive CD4+/CD8+ T cells (Fig 4-5).
+
+![SHAP combined plot](images\shap_combined.png)
+*Fig. 4. Top 10 most important features ranked by mean absolute SHAP value.*
+
+![SHAP across cell types](images\shap_importance_across_cell_type.png)
+*Fig. 5. SHAP values of 10 most important features across cell types.*
+
+ Low expression of both lncRNAs shifted predictions toward T2D; high expression toward healthy donors.
 
 **4. Differential expression.** Per-cell-type DESeq2 revealed both systemic and cell-type-specific changes in marker lncRNA expression in T2D, indicating that some changes occur in the cell type where the lncRNA is normally expressed, while others affect a broader set of populations.
 
