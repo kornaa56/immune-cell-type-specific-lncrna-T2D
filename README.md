@@ -30,7 +30,7 @@ T2D is accompanied by chronic low-grade inflammation. It is known that lncRNAs p
 had elevated expression in one or a few cell types compared with other cell types, 
 and was detected in at least 50% of cells of that type and in at least 70% of donors 
 with that cell type.
-![Common dotplot for all marker lncRNAs](images\common_dotplot_an3_all_mark_lncrna.png)
+![Common dotplot for all marker lncRNAs](images/common_dotplot_an3_all_mark_lncrna.png)
 **2. Functional hypotheses.** hdWGCNA modules built on metacells linked marker lncRNAs to mRNA modules; module–trait and kME analysis provided functional hypotheses for the marker lncRNAs in immune cells.
 
 **3. Importance for T2D prediction.** Boruta selected 18 informative marker lncRNAs from the initial feature set; notably, no cell-type one-hot feature was selected. Random Forest (tuned via GroupKFold by batch) reached test AUC ≈ 0.955. LINC01220 was consistently the top feature by Gini importance, permutation importance, and SHAP; LINC01138 was the second most important by SHAP and was notably relevant in naive CD4+/CD8+ T cells and central memory CD4+ T cells. Low expression of both lncRNAs shifted predictions toward T2D; high expression toward healthy donors.
