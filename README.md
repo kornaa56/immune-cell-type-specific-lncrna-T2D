@@ -11,9 +11,11 @@ T2D is accompanied by chronic low-grade inflammation. It is known that lncRNAs p
 1. **Identify marker lncRNAs** with elevated expression in one or several immune cell types of healthy donors using differential expression analysis.
 2. **Generate functional hypotheses** for these lncRNAs via high-dimensional weighted gene co-expression network analysis (hdWGCNA), linking lncRNA modules to mRNA modules and cell functions. 
 3. **Assess their importance for T2D prediction** using an interpretable Random Forest model (RF) on pseudobulk samples (donor × cell type).
-4. **Test differential expression** of marker lncRNAs between T2D patients and healthy donors, per cell type, to separate systemic from cell-type-specific changes.
+4. **Test differential expression** of marker lncRNAs between T2D patients and healthy donors within each cell type, to identify which marker lncRNAs change expression in T2D and in which cell context.
 
 ## Pipeline
+
+*Table. 1. Marker lncRNAs functional annotation.*
 
 | Step | Scripts | Description |
 |------|---------|-------------|
@@ -39,7 +41,7 @@ with that cell type.
 |-|-|-|-|
 |PELATON|CD16+ Monocyte|leukocyte migration, actin filament-based process, adaptive immune response| actin filament-based process, actin cytoskeleton organization, cell-cell adhesion|
 |LINC02432|CD16+ Monocyte|leukocyte migration, actin filament-based process, adaptive immune response|tumor necrosis factor superfamily cytokine production, myeloid leukocyte activation, leukocyte-mediated immunity|
-|ENSG764*|CD14+ Monocyte|defense response to bacterium, inflammatory response, antimicrobial humoral response|n.s.|
+|ENSG00000257764|CD14+ Monocyte|defense response to bacterium, inflammatory response, antimicrobial humoral response|n.s.|
 |MIR23AHG|CD14+ Monocyte|inflammatory response, response to lipid, regulation of cell migration| response to lipid, inflammatory response, response to molecule of bacterial origin|
 |LINC02812|pDC|protein targeting ER, response to endoplasmatic reticulum stress, cytokine production|n.s.|
 |LINC00996|pDC|protein targeting ER, response to endoplasmatic reticulum stress, cytokine production|n.s.|
@@ -66,7 +68,15 @@ with that cell type.
 
  Low expression of both lncRNAs shifted predictions toward T2D; high expression toward healthy donors.
 
-**4. Differential expression.** Per-cell-type DESeq2 revealed both systemic and cell-type-specific changes in marker lncRNA expression in T2D, indicating that some changes occur in the cell type where the lncRNA is normally expressed, while others affect a broader set of populations.
+**4. Differential expression.** Per-cell-type DESeq2 (T2D vs healthy, within each cell 
+type) identified marker lncRNAs whose expression changes in T2D in a cell-type-resolved 
+manner. DE results are not expected to match the RF ranking: lowly expressed genes were 
+filtered out within each cell type, so an RF-informative lncRNA may not pass the 
+expression filter in every cell type. DE analysis revealed that marker lncRNA LINC01220 expression is downregulated in T2D in CD14+ and CD16+ monocytes, CD16+ NK cells, naive CD4+ T cells, central memory CD4+ T cells. Expression of lncRNA LINC01138 is downregulated in all T and B cells types, patricipated in analysis, except of gamma-delta GZMKhigh T cells, cytotoxic CD4+ T cells and CD8+  GZMBhigh T cells.  Expression of lncRNA ENSG00000257764, previously linked with inflammatory and antimicrobal response (Table 1) is downregulated in CD14+ and CD16+ monocytes. DEGs were considered as genes with |logFC| > 0.5 and p-value < 0.01 (Fig. 6).
+
+
+![Volcano plots](images/volcano_plot_all_types.png)
+*Fig. 6. Volcano plots with DESeq2 results for each cell type.*
 
 
 Environment
@@ -74,5 +84,4 @@ R ≥ 4.3 — Seurat, limma, DESeq2, hdWGCNA, DoubletFinder, SingleR, RCA
 
 Python ≥ 3.9 — scanpy, anndata, scikit-learn, boruta, shap (0.47.2), numpy, pandas, matplotlib, seaborn
 
-Reproducing the analysis
-Run scripts in numerical order within each folder:
+
