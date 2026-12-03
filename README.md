@@ -76,8 +76,12 @@ Low expression of LINC01220 and LINC01138 shifted predictions toward T2D, while 
 type) identified marker lncRNAs whose expression changes in T2D in a cell-type-resolved 
 manner. DE results are not expected to match the RF ranking: lowly expressed genes were 
 filtered out within each cell type, so an RF-informative lncRNA may not pass the 
-expression filter in every cell type. DE analysis revealed that marker lncRNA LINC01220 expression is downregulated in T2D in CD14+ and CD16+ monocytes, CD16+ NK cells, naive CD4+ T cells, central memory CD4+ T cells. Expression of lncRNA LINC01138 is downregulated in all T and B cells types, patricipated in analysis, except of gamma-delta GZMKhigh T cells, cytotoxic CD4+ T cells and CD8+  GZMBhigh T cells.  Expression of lncRNA ENSG00000257764, previously linked with inflammatory and antimicrobal response (Table 1) is downregulated in CD14+ and CD16+ monocytes. DEGs were considered as genes with |logFC| > 0.5 and p-value < 0.01 (Fig. 6).
-
+expression filter in every cell type. LINC01220 was downregulated in T2D in CD14+ and 
+CD16+ monocytes, CD16+ NK cells, naive CD4+ T cells, and central memory CD4+ T cells; LINC01138 
+was downregulated in all analyzed T and B cell types except gdT GZMKhi, CD4+ T cyt, and 
+CD8+ T GZMBhi; and ENSG00000257764 — previously linked to inflammatory and antimicrobial 
+responses (Table 1) — was downregulated in CD14+ and CD16+ monocytes. DEGs were defined 
+as \|log2FC\| > 0.5 and adjusted p < 0.01 (Fig. 6).
 
 ![Volcano plots](images/volcano_plot_all_types.png)
 *Fig. 6. Volcano plots with DESeq2 results for each cell type.*
