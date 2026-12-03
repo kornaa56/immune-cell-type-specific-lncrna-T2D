@@ -20,7 +20,7 @@ T2D is accompanied by chronic low-grade inflammation. It is known that lncRNAs p
 | **Data conversion (healthy donors)** | `scripts/01_AIDA_data_analysis/01–02` | Convert healthy donor scRNA-seq (AIDA dataset) to Seurat |
 | **Identification of marker lncRNAs using differential expression analysis (healthy donors)** | `scripts/01_AIDA_data_analysis/03–05` | Limma DE at annotation levels 1 and 3, DE result summaries |
 | **Functional annotation of marker lncRNAs (healthy donors)** | `scripts/01_AIDA_data_analysis/06–08` | Metacell construction, hdWGCNA module construction, module functional annotation using over-representation analysis (ORA) with GO:BP terms |
-| **QC & annotation of scRNA-seq data (T2D donors)** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, QC within each cell type, platelet QC, integration, SingleR annotation, subclustering, final annotation |
+| **QC & annotation of scRNA-seq data (T2D donors)** | `scripts/02_T2D_qc_annotation/01–10` | DoubletFinder, QC within each cell type, platelet QC, integration, SingleR annotation, subclustering, final annotation; QC and annotation followed the [AIDA Phase 1 pipeline](https://github.com/prabhakarlab/AIDA_Phase1) to keep cell-type labels consistent with healthy AIDA donors |
 | **Pseudobulk + RF (T2D + healthy donors)**  | `scripts/03_T2D_data_analysis/01–03` | Merge T2D and control donors, donor-level train/test split, Boruta feature selection, RF tuning and evaluation, Gini / permutation / SHAP importance |
 | **Differential expression** | `scripts/03_T2D_data_analysis/04_DESeq_T2D.R` | Per-cell-type DESeq2 analysis (T2D vs normal), DEG visualization |
 
