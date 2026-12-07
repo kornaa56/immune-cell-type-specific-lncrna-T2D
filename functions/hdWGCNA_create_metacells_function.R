@@ -62,6 +62,25 @@ add_harmony_red <- function(seu_ob, var, cell_type_col, cell_type, dir_pic = "im
     return(seu_ob)
 }
 
+#' Select genes detected in a sufficient fraction of cells per cell type
+#'
+#' For each cell type, computes the fraction of cells with non-zero counts
+#' for every gene and keeps genes expressed above a detection threshold.
+#' A stricter threshold is applied to cell types with fewer than
+#' \code{small_group_size} cells. Returns the union of selected genes
+#' across all cell types.
+#'
+#' @param seu_ob A Seurat object with a "counts" layer.
+#' @param cell_type_col Character; metadata column with cell type labels.
+#' @param base_threshold Numeric; minimum fraction of cells with non-zero
+#'   counts required to keep a gene (default 0.1).
+#' @param small_group_size Integer; cell types with fewer cells than this
+#'   value are considered "small" (default 2000).
+#' @param small_group_threshold Numeric; detection threshold applied to small
+#'   cell types instead of \code{base_threshold} (default 0.2).
+#'
+#' @return Character vector of unique gene names passing the detection
+#'   threshold in at least one cell type.
 
 select_detected_genes <- function(seu_ob, cell_type_col, base_threshold = 0.1, small_group_size = 2000, small_group_threshold = 0.2){
     meta_data <- seu_ob[[]]

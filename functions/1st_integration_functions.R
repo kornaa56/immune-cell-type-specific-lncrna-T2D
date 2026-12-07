@@ -58,6 +58,19 @@ integration.Harmony.UMAP <- function(obj, dir.to.save, batch.labels, cell.name, 
     }
     
 
+#' Integrate Seurat objects with RPCA and save the result as an RDS file
+#'
+#' @param file.to.integrate A Seurat object to integrate.
+#' @param batch.labels Character; metadata column with batch labels.
+#' @param dir.to.save Directory to save the integrated RDS file.
+#' @param cell.name Character; cell type label used in the output file name.
+#' @param K.parameter Integer; number of neighbors used for weighting in
+#'   \code{IntegrateData} (default 100).
+#' @param nPC.parameter Integer; number of PCs used for anchor finding and
+#'   integration (default 30).
+#'
+#' @return The integrated Seurat object with an "integrated" assay.
+
 integration.RPCA <- function(file.to.integrate, batch.labels, dir.to.save, cell.name, K.parameter=NULL, nPC.parameter=NULL){
   if(is.null(K.parameter)){K.param = 100} else {K.param = K.parameter}
   print(paste0("K.parameter is ",K.param))
@@ -86,6 +99,20 @@ integration.RPCA <- function(file.to.integrate, batch.labels, dir.to.save, cell.
   return(Combined)
 } 
 
+#' Cluster and visualize RPCA-integrated Seurat object
+#'
+#' Runs ScaleData and PCA on the "integrated" assay, computes UMAP, and saves
+#' three plots: cells grouped by batch, cells split by batch, and cells grouped
+#' by donor. Returns the updated Seurat object.
+#'
+#' @param file.to.integrate A Seurat object with an "integrated" assay.
+#' @param dir.to.save Directory to save the PNG plots.
+#' @param batch.labels Character; metadata column with batch labels.
+#' @param cell.name Character; cell type label used in output file names.
+#' @param nPC.parameter Integer; number of PCs for UMAP (default 30).
+#'
+#' @return The Seurat object with PCA, UMAP, and donor-level metadata added.
+#' 
 integration.RPCA.UMAP <- function(file.to.integrate, dir.to.save, batch.labels, cell.name, nPC.parameter=NULL){
   if(is.null(nPC.parameter)){nPC.parameter = 30} else {nPC.parameter = nPC.parameter}
   finalSample <- file.to.integrate
